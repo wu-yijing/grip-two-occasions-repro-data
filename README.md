@@ -44,9 +44,9 @@ The goal is reproducibility and auditability. A reviewer should be able to trace
 | Synthetic data | Deterministically generated cohort with identical structure and missingness | Allow the pipeline to be exercised without restricted data |
 | Pipeline metadata | Stage definitions, parameter values, software versions, random seeds | Record how outputs were produced |
 | Statistical outputs | Result objects from each analysis stage (see *Statistical outputs*) | Support direct comparison with the manuscript |
-| Codebook | Variable definitions, coding rules, derivation logic | Make every variable interpretable |
-| Results crosswalk | Mapping from each output file to the corresponding manuscript result | Enable result-level verification |
-| Verification script | Deterministic script to regenerate outputs from the synthetic cohort | Support independent checking |
+| Codebook | `metadata/CODEBOOK.md`: variables, derivations, frame structure | Make every variable interpretable |
+| Results crosswalk | `metadata/RESULTS_CROSSWALK.md`: script → manuscript item | Enable result-level verification |
+| Verification script | `code/generate_synthetic.R`: deterministic synthetic cohort | Support independent checking |
 
 ## Data sources and access
 
@@ -73,18 +73,18 @@ For every stage, the repository stores the concrete output objects: derived data
 
 ## Mapping to manuscript results
 
-Each output is indexed in a crosswalk that links it to the corresponding result in the manuscript. This allows a reviewer to move from a reported number to the exact data artifact and processing step that produced it.
+Each script is indexed in [`metadata/RESULTS_CROSSWALK.md`](metadata/RESULTS_CROSSWALK.md), which links it to the manuscript item whose number it re-derives. A reviewer can move from a reported number to the exact script and processing step that produced it.
 
-| Manuscript result | Source data / wave | Processing stage | Output artifact | Verification route |
-| --- | --- | --- | --- | --- |
-| *[Result ID 1 — e.g., cohort and case definition]* | CHARLS / HRS | Stage 1 — agreement & case-load | *[path to artifact]* | Synthetic cohort + verification script |
-| *[Result ID 2 — e.g., case loads at two occasions]* | CHARLS / HRS | Stage 1 — agreement & case-load | *[path to artifact]* | Synthetic cohort + verification script |
-| *[Result ID 3 — four designs]* | CHARLS / HRS | Stage 2 — four designs | *[path to artifact]* | Synthetic cohort + verification script |
-| *[Result ID 4 — outcome models]* | CHARLS / HRS | Stage 3 — outcome models | *[path to artifact]* | Synthetic cohort + verification script |
-| *[Result ID 5 — discrimination]* | CHARLS / HRS | Stage 4 — discrimination | *[path to artifact]* | Synthetic cohort + verification script |
-| *[Result ID 6 — bootstrap uncertainty]* | CHARLS / HRS | Stage 5 — bootstrap | *[path to artifact]* | Synthetic cohort + verification script |
-
-> The bracketed fields are to be replaced with the manuscript's actual result identifiers (section, table, or figure numbers) and the final artifact paths before the repository is made public.
+| Manuscript result | Script | Processing stage | Verification route |
+| --- | --- | --- | --- |
+| Agreement / reproduction (CHARLS, HRS) | `code/HRS_replication_v2.R`, `code/hrs_agreement_addendum.R` | Stage 1 — agreement & case-load | Synthetic cohort + script |
+| Case loads at two occasions (Table 8) | `code/a2_sex_case_load.R` | Stage 1 — agreement & case-load | Synthetic cohort + script |
+| Glycaemic strata (Table 6) | `code/b5_stratum_intervals.R` | Stage 1 — case-load | Synthetic cohort + script |
+| Outcome models (Table 3) | `code/m4_reproduce_table3.R` | Stage 3 — outcome models | Synthetic cohort + script |
+| Age-standardised reproduction | `code/m5_age_standardisation.R` | Stage 3 — outcome models | Synthetic cohort + script |
+| Discrimination (Table 4, S18) | `code/table4_auc.R`, `code/s18_*.R` | Stage 4 — discrimination | Synthetic cohort + script |
+| Bootstrap uncertainty | `code/e1_stratum_bootstrap.R` | Stage 5 — bootstrap | Synthetic cohort + script |
+| Bounded correction (S8, S13) | `code/s9_bounded_correction.R` | Post-analysis sensitivity | Published aggregates only |
 
 ## Reproducibility and traceability
 
