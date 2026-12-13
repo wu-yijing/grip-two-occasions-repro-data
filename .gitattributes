@@ -1,0 +1,2 @@
+# Keep line endings stable so the SHA256SUMS file verifies on every platform.
+* text=auto eol=lf
