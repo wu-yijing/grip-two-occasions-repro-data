@@ -1,5 +1,8 @@
 # Data Repository — Low Handgrip Strength Case Definition at Two Occasions
 
+> Companion to the manuscript *One reading or two? Confirming a low grip reading changes the case load, the case-group risk and the reported effect* (r23, 13 December 2026).
+> Table and supplementary-table numbers used below follow that version; earlier drafts used different numbering.
+
 ## Purpose and Rationale
 
 ### 1. Why this repository exists
@@ -78,12 +81,13 @@ Each script is indexed in [`metadata/RESULTS_CROSSWALK.md`](metadata/RESULTS_CRO
 | Manuscript result | Script | Processing stage | Verification route |
 | --- | --- | --- | --- |
 | Agreement / reproduction (CHARLS, HRS) | `code/HRS_replication_v2.R`, `code/hrs_agreement_addendum.R` | Stage 1 — agreement & case-load | Synthetic cohort + script |
-| Case loads at two occasions (Table 8) | `code/a2_sex_case_load.R` | Stage 1 — agreement & case-load | Synthetic cohort + script |
-| Glycaemic strata (Table 6) | `code/b5_stratum_intervals.R` | Stage 1 — case-load | Synthetic cohort + script |
+| Case load at two occasions; sex-specific case load (Table 2, S16) | `code/a2_sex_case_load.R` | Stage 1 — agreement & case-load | Synthetic cohort + script |
+| Glycaemic strata (Table 4) | `code/b5_stratum_intervals.R` | Stage 1 — case-load | Synthetic cohort + script |
 | Outcome models (Table 3) | `code/m4_reproduce_table3.R` | Stage 3 — outcome models | Synthetic cohort + script |
 | Age-standardised reproduction | `code/m5_age_standardisation.R` | Stage 3 — outcome models | Synthetic cohort + script |
-| Discrimination (Table 4, S18) | `code/table4_auc.R`, `code/s18_*.R` | Stage 4 — discrimination | Synthetic cohort + script |
+| Discrimination (S11, S18) | `code/table4_auc.R`, `code/s18_*.R` | Stage 4 — discrimination | Synthetic cohort + script |
 | Bootstrap uncertainty | `code/e1_stratum_bootstrap.R` | Stage 5 — bootstrap | Synthetic cohort + script |
+| Age specification, weight diagnostics, disability reweighting (S19) | `code/s19_*.R` | Stage 3 — outcome models | Synthetic cohort + script |
 | Bounded correction (S8, S13) | `code/s9_bounded_correction.R` | Post-analysis sensitivity | Published aggregates only |
 
 ## Reproducibility and traceability
