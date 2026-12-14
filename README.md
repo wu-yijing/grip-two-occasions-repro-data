@@ -1,6 +1,6 @@
 # Data Repository — Low Handgrip Strength Case Definition at Two Occasions
 
-> Companion to the manuscript *One reading or two? Confirming a low grip reading changes the case load, the case-group risk and the reported effect* (r23, 13 December 2026).
+> Companion to the manuscript *One reading or two? The number of occasions in a grip-strength definition fixes the case load, the case-group risk and the reference against which the effect is reported* (r25, 14 December 2026).
 > Table and supplementary-table numbers used below follow that version; earlier drafts used different numbering.
 
 ## Purpose and Rationale

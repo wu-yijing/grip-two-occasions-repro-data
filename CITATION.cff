@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite this archived release and the companion manuscript."
+title: "grip-two-occasions-repro-data: reproducibility package for the case definition of low handgrip strength"
+type: software
+version: 1.0.2
+doi: 10.5281/zenodo.25192795
+date-released: 2026-12-14
+license: MIT
+repository-code: https://github.com/wu-yijing/grip-two-occasions-repro-data
+keywords:
+  - handgrip strength
+  - sarcopenia
+  - case definition
+  - test-retest
+  - reproducibility
+authors:
+  - family-names: Wu
+    given-names: Yijing
+    orcid: "https://orcid.org/0009-0006-3921-9984"
+  - family-names: Wu
+    given-names: Qiuyan
+  - family-names: Zhao
+    given-names: Jingyi
+  - family-names: Jin
+    given-names: Guoxi
